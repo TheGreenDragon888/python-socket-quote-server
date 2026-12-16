@@ -17,37 +17,42 @@ def main():
         # Sets a timeout to prevent script killing while waiting for a client
         server_socket.settimeout(1.0)
 
-        while True:
-            # Catch timeout errors to prevent ending the script early while waiting for a client connection
-            try:
-                client_socket, address = server_socket.accept()
-            except socket.timeout:
-                continue  # Continue waiting for a client connection
+        try:
+            while True:
+                # Catch timeout errors to prevent ending the script early while waiting for a client connection
+                try:
+                    client_socket, address = server_socket.accept()
+                except socket.timeout:
+                    continue  # Continue waiting for a client connection
 
-            # Try statement to catch any errors that may occur while communicating with the client
-            try:
-                with client_socket:
-                    # Client socket connection
-                    print(f"Connection from {address} has been established.")
+                # Try statement to catch any errors that may occur while communicating with the client
+                try:
+                    with client_socket:
+                        # Client socket connection
+                        print(f"Connection from {address} has been established.")
 
-                    # Loop until the client disconnects
-                    while True:
-                        data = client_socket.recv(1024)  # Receive data from the client
-                        if not data: # Exit the loop if no data is received (client disconnected)
-                            print(f"Connection from {address} has been closed.")
-                            break
+                        # Loop until the client disconnects
+                        while True:
+                            data = client_socket.recv(1024)  # Receive data from the client
+                            if not data: # Exit the loop if no data is received (client disconnected)
+                                print(f"Connection from {address} has been closed.")
+                                break
 
-                        command = data.decode().strip()  # Decode the received data and remove whitespace
-                        print(f"Received request: {data.decode()}")
+                            command = data.decode().strip()  # Decode the received data and remove whitespace
+                            print(f"Received request: {command}")
 
-                        # Command match-case list
-                        match command:
-                            case "RANDOM":
-                                random_quote = random.choice(quotes)
-                                client_socket.sendall(random_quote.encode())  # Send the random quote back to the client
+                            # Command match-case list
+                            match command:
+                                case "RANDOM":
+                                    random_quote = random.choice(quotes)
+                                    client_socket.sendall(random_quote.encode())  # Send the random quote back to the client
+                                case _:
+                                    client_socket.sendall(f"Unknown command: {command}".encode())
 
-            except client_socket.error as error:
-                print(f"Error occurred while communicating with {address}: {error}")
+                except OSError as error:
+                    print(f"Error occurred while communicating with {address}: {error}")
+        except KeyboardInterrupt:
+            print("Server is shutting down.")
 
 if __name__ == "__main__":
     main()
