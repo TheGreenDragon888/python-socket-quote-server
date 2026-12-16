@@ -1,19 +1,19 @@
 # Python Socket Quote Server
 
-This is my server / client Python socket quote communication project. (Or the S.C.P.S.Q.C.P. for short.) One terminal will run the server, and clients can connect to that server over localhost to recieve a random quote from the server.
+This is my server / client Python socket quote communication project. (Or the S.C.P.S.Q.C.P. for short.) One terminal runs the server, and clients can connect to that server over localhost to receive a random quote from the server.
 
 ## Instructions for Build and Use
 
 Steps to build the software:
 
-1. Install Python from the Microsoft store, or any way you'd like.
-2. Open two terminals, then `cd (directory to the project)` in both.
-3. Ensure that Python is installed in one of the terminals with `python --version`
+1. Install Python from the Microsoft Store, or any way you'd like.
+2. Open two terminals, then `cd path/to/project` in both.
+3. Ensure that Python is installed in one of the terminals with `python --version`.
 
 Instructions for using the software:
 
 1. Run `python server.py` in the first terminal to create the server.
-2. Then run `python client.py` in the second terminal to create a client that will send a random amount from 1–3 requests to the server. The server will then provide a random quote for each request.
+2. Run `python client.py` in the second terminal to create a client that will send a random number of requests (1–3) to the server. The server will then provide a random quote for each request.
 
 ## Development Environment
 
@@ -34,4 +34,4 @@ I found these websites useful in developing this software:
 The following items I plan to fix, improve, and/or add to this project in the future:
 
 * I added a match-case statement to possibly add more commands in the future.
-* A terminal on the client that prompts the user on what command they would like to execute.
+* A terminal on the client that prompts the user for which command to run.
